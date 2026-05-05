@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", sans-serif;
+
+  --color-primary-dark: #1a1a2e;
+  --color-accent: #e8860a;
+  --color-light-bg: #f9f9f9;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-light-bg text-[#333333];
+  }
+}
+
+@layer components {
+  .theme-shadow {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  
+  .theme-card {
+    @apply bg-white p-6 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.03)] border-b-4 border-transparent transition-all duration-300 hover:border-accent hover:-translate-y-1;
+  }
+
+  .nav-link-active {
+    @apply text-accent relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-[2px] after:bg-accent;
+  }
+
+  .btn-gold {
+    @apply bg-accent text-white px-5 py-2 rounded font-bold uppercase text-xs tracking-wider border-none cursor-pointer transition-all hover:bg-accent/90;
+  }
+
+  .section-title-flair {
+    @apply flex items-center gap-3 text-primary-dark font-heading font-black text-2xl uppercase tracking-tight mb-8 after:content-[''] after:h-[2px] after:w-12 after:bg-accent;
+  }
+}
+
+.whatsapp-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
